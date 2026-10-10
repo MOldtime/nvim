@@ -5,7 +5,7 @@ vim.keymap.del({ "i", "x", "n", "s" }, "<c-s>")
 
 local utils = require("tools.utils")
 -- save file
-vim.keymap.set({ "i", "x", "n", "s" }, "<leader>ww", "<cmd>w<cr><esc>", { desc = "Save File" })
+vim.keymap.set({ "x", "n", "s" }, "<leader>ww", "<cmd>w<cr><esc>", { desc = "Save File" })
 -- Normal & Visual 共享快捷键
 vim.keymap.set({ "n", "v" }, "<Leader>`", "~", { desc = "把小写转换为大写" })
 vim.keymap.set({ "n", "v" }, "<M-h>", "^", { desc = "移动到行首" })

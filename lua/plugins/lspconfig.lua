@@ -11,10 +11,12 @@ return {
       },
       gopls = {
         settings = {
-          usePlaceholders = false,
-          hints = {
-            parameterNames = false,
-            compositeLiteralTypes = false,
+          gopls = {
+            usePlaceholders = false,
+            hints = {
+              parameterNames = false,
+              compositeLiteralTypes = false,
+            },
           },
         },
       },
