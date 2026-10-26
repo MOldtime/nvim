@@ -2,6 +2,8 @@
 -- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
 -- Add any additional keymaps here
 vim.keymap.del({ "i", "x", "n", "s" }, "<c-s>")
+vim.keymap.del("i", "<M-j>")
+vim.keymap.del("i", "<M-k>")
 
 local utils = require("tools.utils")
 -- save file

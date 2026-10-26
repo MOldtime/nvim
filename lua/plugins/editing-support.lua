@@ -179,14 +179,16 @@ return {
   {
     "LeonHeidelbach/trailblazer.nvim",
     event = "BufRead",
+    keys = {
+      { "<M-j>", "<Cmd>lua require('trailblazer').peek_move_next_down()<CR>", { "n", "v" } },
+      { "<M-k>", "<Cmd>lua require('trailblazer').peek_move_previous_up()<CR>", { "n", "v" } },
+    },
     opts = {
       force_mappings = {
         nv = {
           motions = {
             new_trail_mark = "<M-;>", -- 新建一个标记
             track_back = "<M-o>", -- 跳转到上一个，并清除
-            peek_move_next_down = "<M-j>", -- 跳转到到下一个
-            peek_move_previous_up = "<M-k>", -- 跳转到上一个
             move_to_nearest = "<M-n>", -- 跳转到最近
             toggle_trail_mark_list = "<M-m>", -- 显示标记列表
           },
