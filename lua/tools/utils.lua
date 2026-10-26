@@ -1,20 +1,5 @@
 local M = {}
 
--- 获取选中的字符
---- @return string 选中的字符
-function M.Gets_selected_text()
-  vim.cmd('noau normal! "vy"')
-  local text = vim.fn.getreg("v")
-  vim.fn.setreg("v", {})
-
-  text = string.gsub(text, "\n", "")
-  if #text > 0 then
-    return text
-  else
-    return ""
-  end
-end
-
 --- 改变描述
 function M.Assignment(tables, key, desc)
   if tables[key] then
