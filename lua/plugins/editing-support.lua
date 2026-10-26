@@ -1,4 +1,3 @@
-local utils = require("tools.utils")
 return {
   -- 多光标
   -- 基本用法:
@@ -120,41 +119,6 @@ return {
       },
     },
   },
-  -- fittencode ai
-  {
-    "luozhiya/fittencode.nvim",
-    event = "InsertEnter",
-    opts = {
-      use_default_keymaps = false,
-      keymaps = {
-        inline = {
-          ["<M-CR>"] = "accept_all_suggestions",
-          ["<M-'>"] = "accept_line",
-          ["<M-;>"] = "accept_word",
-          ["<C-Tab>"] = "triggering_completion",
-        },
-        chat = {},
-      },
-      disable_specific_inline_completion = {
-        -- Disable auto-completion for some specific file suffixes by entering them below
-        -- For example, `suffixes = {'lua', 'cpp'}`
-        suffixes = { "TelescopePrompt", "neo-tree-popup", "rip-substitute" },
-      },
-      inline_completion = {
-        auto_triggering_completion = false,
-      },
-    },
-    config = function(_, opts)
-      local fittencode = require("fittencode")
-      vim.keymap.set("v", "<leader>ae", function()
-        fittencode.explain_code({
-          content = utils.Gets_selected_text(),
-        })
-      end, { desc = "解释代码" })
-      -- 设置
-      fittencode.setup(opts)
-    end,
-  },
 
   -- llm
   {
@@ -230,9 +194,7 @@ return {
   {
     "nvim-mini/mini.move",
     event = "BufRead",
-    -- No need to copy this inside `setup()`. Will be used automatically.
     opts = {
-      -- Module mappings. Use `''` (empty string) to disable one.
       mappings = {
         -- Move visual selection in Visual mode.
         left = "<M-H>",
@@ -247,9 +209,7 @@ return {
         line_up = "<M-K>",
       },
 
-      -- Options which control moving behavior
       options = {
-        -- Automatically reindent selection during linewise vertical move
         reindent_linewise = true,
       },
     },
