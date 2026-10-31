@@ -6,6 +6,7 @@ vim.keymap.del("i", "<M-j>")
 vim.keymap.del("i", "<M-k>")
 
 local utils = require("tools.utils")
+local location = require("tools.location")
 -- save file
 vim.keymap.set({ "x", "n", "s" }, "<leader>ww", "<cmd>w<cr><esc>", { desc = "Save File" })
 -- Normal & Visual 共享快捷键
@@ -28,6 +29,11 @@ vim.keymap.set("n", "<leader>ze", function()
 end, { desc = "设置文件编码" })
 vim.keymap.set("n", "<M-p>", '"+p', { desc = "粘贴系统剪切板" })
 vim.keymap.set("n", "<C-i>", "<C-i>", { noremap = true }) -- 防止发送相同的序列导致该功能失效
+vim.keymap.set("n", "<leader>gf", location.open_word, { desc = "打开光标下路径及行号" })
+vim.keymap.set("x", "<leader>gf", location.open_visual, { desc = "打开选中的路径及行号" })
+vim.api.nvim_create_user_command("OpenLocation", function(opts)
+  location.open(opts.args)
+end, { nargs = "+", desc = "Open a file location (filepath:line[:column])" })
 
 -- ================= Visual 模式 =================
 vim.keymap.set("v", "<M-y>", '"+y', { desc = "复制文字到系统" })
