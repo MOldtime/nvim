@@ -117,4 +117,10 @@ return {
       opts = {},
     },
   },
+  {
+    "Alexandersfg4/environment.nvim",
+    config = function()
+      require("environment").setup({})
+    end,
+  },
 }
