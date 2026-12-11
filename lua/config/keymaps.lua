@@ -7,6 +7,7 @@ vim.keymap.del("i", "<M-k>")
 
 local utils = require("tools.utils")
 local location = require("tools.location")
+local multicursor = require("tools.multicursor")
 -- save file
 vim.keymap.set({ "x", "n", "s" }, "<leader>ww", "<cmd>w<cr><esc>", { desc = "Save File" })
 -- Normal & Visual 共享快捷键
@@ -69,3 +70,17 @@ vim.keymap.set({ "x", "o" }, "<BS>", function()
     vim.lsp.buf.selection_range(-vim.v.count1)
   end
 end, { desc = "Select child treesitter node or inner incremental lsp selections" })
+
+-- multiple cursors
+vim.api.nvim_create_user_command(
+  "ClearMulticursors",
+  multicursor.clear,
+  { desc = "Clear multicursors in the current buffer" }
+)
+vim.keymap.set({ "n", "x" }, "<C-S-Up>", function()
+  multicursor.add_vertical(-1)
+end, { desc = "Add multicursor above" })
+
+vim.keymap.set({ "n", "x" }, "<C-S-Down>", function()
+  multicursor.add_vertical(1)
+end, { desc = "Add multicursor below" })

@@ -1,3 +1,4 @@
+vim.lsp.enable("kdl_lsp")
 return {
   "neovim/nvim-lspconfig",
   opts = {
