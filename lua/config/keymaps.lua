@@ -79,10 +79,21 @@ vim.api.nvim_create_user_command(
   multicursor.clear,
   { desc = "Clear multicursors in the current buffer" }
 )
+
 vim.keymap.set({ "n", "x" }, "<C-S-Up>", function()
   multicursor.add_vertical(-1)
 end, { desc = "Add multicursor above" })
-
 vim.keymap.set({ "n", "x" }, "<C-S-Down>", function()
   multicursor.add_vertical(1)
 end, { desc = "Add multicursor below" })
+
+vim.keymap.set({ "n", "x" }, "qj", function()
+  multicursor.move_relative(1)
+end, { desc = "Move to previous cursor" })
+vim.keymap.set({ "n", "x" }, "qk", function()
+  multicursor.move_relative(-1)
+end, { desc = "Move to next cursor" })
+
+vim.keymap.set({ "n", "x" }, "q-", function()
+  multicursor.align_cursors()
+end, { desc = "align_cursors" })
